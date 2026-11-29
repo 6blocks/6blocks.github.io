@@ -24,3 +24,6 @@ Livelli 1–3 Incastri, 4–6 Intrecci; 5 schemi per livello. Sessione condivisa
 
 ## v0.04.9.1
 Correzione visibilità SVG Incastri/Intrecci al cambio livello e al ripristino; cache aggiornata.
+
+## v0.40.1
+Nuova Home con quattro azioni, popup modalità/difficoltà e condivisione. Inizia/Continua l’avventura conserva il ciclo esistente. Partita libera e Sfida un amico sono solo predisposizioni; nessun servizio online. Motori, archivi e salvataggi invariati.

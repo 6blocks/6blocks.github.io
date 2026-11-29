@@ -67,3 +67,10 @@ body.living-active{min-height:100svh;align-items:flex-start}
 body.living-active{background:#011E64}body.living-active>main{width:100%;padding:0;display:flex;justify-content:center}body.living-active>main>footer{display:none}#home{margin:0 auto;max-width:480px}#home button{min-height:0}#home .top button{padding:0}#home .main{width:91%}#home .smallrow button{width:100%}#home .hero video{visibility:hidden}#home.video-playing:not(.motion-off) .hero video{visibility:visible}#home #loading{position:absolute;top:15%;left:5%;right:5%;background:#102e58;padding:8px;z-index:3}#home .hero svg{touch-action:auto} .living-dialog{width:min(85%,420px)} .living-dialog button{width:auto} #home .menu button small{color:white} #home .menu svg,#home .top svg{overflow:visible;display:block;touch-action:auto} #home .top{z-index:2} #home .main.green{color:white} #home footer{margin:0;color:#bed0e8} @media(prefers-reduced-motion:reduce){#home button,#home button:before{animation:none!important}}
 /* Preserve reference layout despite shared gameplay rules. */
 #home{font-family:system-ui,-apple-system,Arial,sans-serif;color:white;text-align:initial}#home .top button{width:8.5cqw;height:8.5cqw}#home .smallrow button{font-weight:700}#home .main{font-weight:800}#home .hero img{max-width:none}#home .hero video{pointer-events:none}#home .top button:focus-visible,#home .menu button:focus-visible{outline:3px solid white;outline-offset:3px}#home .motion-off{animation:none}
+/* v0.40.1: four primary actions, keep original video and glossy style. */
+#home .menu{gap:.65svh}
+#home .main{height:6.25svh;font-size:4.7cqw}
+#home .purple{background:linear-gradient(#cda5ff,#8e52d1 42%,#592894 48%,#7841ba);border-color:#d4a9ff}
+#home .smallrow{grid-template-columns:repeat(2,1fr);margin-top:.25svh}
+#home .smallrow button{height:6.2svh;font-size:3.3cqw;flex-direction:row;gap:6px}
+#home .smallrow svg{width:5cqw;height:5cqw}

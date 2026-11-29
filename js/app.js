@@ -20,7 +20,7 @@ const ropeGame=createIntrecci(archive,{onSave:()=>persist(),onComplete:()=>{if(l
 function completeCycle(){active=false;persist();showHome();document.querySelector('#completed-cycle').showModal();}
 const compact=ps=>ps.map(({id,x,y})=>({id,x,y}));
 function persist(){const ok=writeSession({used:manager.used,game:active?(isRope()?{schemaId:level.schemaId,ropeState:ropeGame.snapshot()}:{schemaId:level.schemaId,pieces:compact(pieces),moves,history:history.map(compact)}):null});if(!ok)msg.textContent='Salvataggio locale non disponibile.';}
-function label(){play.querySelector('span').firstChild.textContent=active?'Continua':'Gioca subito';}
+function label(){play.querySelector('span').firstChild.textContent=active?'Continua l’avventura':'Inizia l’avventura';}
 function showHome(){game.hidden=true;home.hidden=false;window.setLivingHomeActive?.(true);label();}
 function showSuccess(){if(pieces.length||drag||!active)return;if(level.id<6){loadLevel(level.id+1);return;}completeCycle();}
 play.onclick=()=>{if(!active)loadLevel(1);home.hidden=true;game.hidden=false;window.setLivingHomeActive?.(false);label();};
