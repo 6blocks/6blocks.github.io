@@ -4,19 +4,28 @@ function sync(){const animate=enabled&&!reduced.matches;const run=animate&&activ
 window.setLivingHomeActive=value=>{active=Boolean(value);sync()};document.addEventListener('visibilitychange',sync);window.addEventListener('pagehide',()=>{++token;v.pause()});window.addEventListener('pageshow',sync);if(reduced.addEventListener)reduced.addEventListener('change',sync);else reduced.addListener(sync);
 const notice=document.querySelector('#notice');home.querySelectorAll('[data-name]').forEach(b=>b.onclick=()=>{document.querySelector('#notice-heading').textContent=b.dataset.name;notice.showModal()});document.querySelector('#settings').onclick=()=>document.querySelector('#settings-panel').showModal();document.querySelector('#help').onclick=()=>document.querySelector('#instructions').showModal();motion.onchange=()=>{enabled=motion.checked;try{localStorage.setItem('6blocks.home.motion',enabled?'on':'off')}catch{}sync()};v.addEventListener('error',()=>home.classList.remove('video-playing'));sync();
 
-// v0.40.1: navigation only; no new game session or online service.
+// Partita libera locale; nessun servizio online.
 const selection=document.querySelector('#selection-panel');
 function openSelection(kind){
   document.querySelector('#selection-title').textContent=kind;
   document.querySelector('#selection-confirm').textContent=kind==='Partita libera'?'Gioca':'Sfida un amico';
-  document.querySelector('#selection-status').textContent='La selezione è disponibile. L’avvio sarà disponibile in un prossimo aggiornamento.';
+  updateSelection();
   selection.showModal();
 }
 document.querySelector('#free-play').onclick=()=>openSelection('Partita libera');
 document.querySelector('#friend-play').onclick=()=>openSelection('Sfida un amico');
+function updateSelection(){
+  const mode=selection.querySelector('[name="puzzle-mode"]:checked').value;
+  const difficulty=selection.querySelector('[name="puzzle-difficulty"]:checked').value;
+  const local=document.querySelector('#selection-title').textContent==='Partita libera';
+  document.querySelector('#selection-confirm').textContent=local?(window.hasFreePlay?.(mode,difficulty)?'Continua':'Gioca'):'Sfida un amico';
+  document.querySelector('#selection-status').textContent=local?'Scegli modalità e difficoltà.':'La selezione è disponibile. L’avvio sarà disponibile in un prossimo aggiornamento.';
+}
+selection.addEventListener('change',updateSelection);
 document.querySelector('#selection-confirm').onclick=()=>{
   const mode=selection.querySelector('[name="puzzle-mode"]:checked').value;
   const difficulty=selection.querySelector('[name="puzzle-difficulty"]:checked').value;
+  if(document.querySelector('#selection-title').textContent==='Partita libera'){if(!window.startFreePlay){document.querySelector('#selection-status').textContent=document.querySelector('#play').disabled?'Caricamento degli schemi…':'Archivio Partita libera non disponibile. Riprova dopo un aggiornamento.';return;}selection.close();window.startFreePlay(mode,difficulty);return;}
   document.querySelector('#selection-status').textContent=`${mode==='incastri'?'Incastri':'Intrecci'} · ${difficulty==='difficile'?'Difficile':'Esperto'} — Prossimamente.`;
 };
 const shareURL='https://6blocks.github.io/',sharePanel=document.querySelector('#share-panel'),shareStatus=document.querySelector('#share-status');

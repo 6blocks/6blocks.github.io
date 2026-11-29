@@ -48,3 +48,6 @@ Correzione visibilità SVG Incastri/Intrecci al cambio livello e al ripristino; 
 
 ## v0.40.1
 Nuova Home, popup di selezione e condivisione. Le nuove partite libere e le competizioni non sono ancora attive.
+
+## Aggiornamento v0.40.2
+Partita libera funzionante: scegli modalità e difficoltà, riprendi una partita sospesa dal medesimo popup; al completamento scegli Nuova partita oppure Home. Il progresso dell’avventura è indipendente.

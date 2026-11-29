@@ -27,3 +27,6 @@ Correzione visibilità SVG Incastri/Intrecci al cambio livello e al ripristino; 
 
 ## v0.40.1
 Nuova Home con quattro azioni, popup modalità/difficoltà e condivisione. Inizia/Continua l’avventura conserva il ciclo esistente. Partita libera e Sfida un amico sono solo predisposizioni; nessun servizio online. Motori, archivi e salvataggi invariati.
+
+## v0.40.2 – Partita libera
+Archivio v1.00: 20 schemi, cinque per modalità e difficoltà. Difficoltà provvisorie. Selezione per mode e difficulty, salvataggi separati per categoria (6blocks.freeplay.v1), ripresa dal popup, Ricomincia conserva lo schema, Nuova partita estrae il successivo senza ripetizioni nel ciclo. Nessun servizio online. Il service worker include archivio e modulo; offline disponibile dopo installazione completa della cache. Test: npm test.
