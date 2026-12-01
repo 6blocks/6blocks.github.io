@@ -36,5 +36,22 @@
 #selection-panel.free-glossy #selection-status{font-size:clamp(12px,3.7vw,15px);color:#a7eaff;margin:10px 0;min-height:1.2em}
 #selection-panel.free-glossy #selection-confirm{width:78%;min-height:46px;margin:0 0 8px;border:1px solid #9af4ff;border-radius:25px;background:linear-gradient(#6cecff,#19b8ed 44%,#0788d5 51%,#005ec2);box-shadow:0 0 12px #1ccaff88,inset 0 2px 4px #d1faff99,0 4px 8px #0006;font-size:clamp(20px,5vw,25px);text-shadow:0 2px 3px #074483}
 #selection-panel.free-glossy form button{width:58%;min-height:44px;border-radius:23px;background:linear-gradient(#287abf,#104782 48%,#062c5e 51%,#104f92);font-size:17px}
-#selection-panel.free-glossy button:focus-visible,#selection-panel.free-glossy label:focus-within{outline:2px solid white;outline-offset:3px}
+#selection-panel.free-glossy button:focus-visible{outline:2px solid #b9f4ff;outline-offset:3px}
+/* Use the rounded tile itself for focus, never a square outline on the label. */
+#selection-panel.free-glossy .mode-options input:focus-visible+.mode-tile{outline:none;box-shadow:0 0 0 2px #b9f4ff,0 0 0 4px #147bb3,0 0 12px #22cfff99}
+#selection-panel.free-glossy .difficulty-option:has(input:focus-visible){outline:2px solid #b9f4ff;outline-offset:2px}
 @media(max-height:650px){#selection-panel.free-glossy .free-popup-header{max-height:74px}#selection-panel.free-glossy .mode-tile svg{height:65px}#selection-panel.free-glossy .free-popup-subtitle{margin:4px 0}#selection-panel.free-glossy fieldset{margin:5px 0}}
+
+/* v0.40.2.2 — celebration only for free play. */
+#free-completed{box-sizing:border-box;width:min(calc(100% - 24px),420px);max-width:calc(100% - 24px);max-height:calc(100dvh - 24px);overflow:auto;overscroll-behavior:contain;padding:clamp(12px,4vw,22px);border:2px solid #65dbff;border-radius:22px;background:radial-gradient(ellipse at 50% 12%,#154f9a,#082d69 40%,#031944 82%);box-shadow:0 0 0 2px #147bb3,0 0 18px #25baff88,inset 0 0 22px #2ca6f244,0 12px 32px #0009;color:#fff}
+#free-completed .victory-header{display:block;width:100%;height:auto;max-height:100px;object-fit:contain;border-radius:12px}
+#free-completed .victory-trophy{display:block;width:min(78%,240px);height:auto;margin:8px auto 0;touch-action:auto}
+#free-completed h3{margin:8px 0;font-size:clamp(23px,6.2vw,30px);color:#ffdc60;text-shadow:0 2px 4px #00132c}
+#free-completed p{margin:8px 0 20px;font-size:clamp(15px,4.4vw,18px)}
+#free-completed .victory-actions{display:flex;flex-direction:column;align-items:center;gap:16px;border-top:1px solid #3769a0;padding-top:18px}
+#free-completed .victory-actions form{margin:0;width:100%;display:flex;justify-content:center}
+#free-completed .victory-actions button{margin:0;min-height:48px;box-sizing:border-box;border-radius:25px;font-weight:700;color:white;text-shadow:0 2px 3px #074483}
+#free-completed #free-new{width:90%;font-size:clamp(18px,5vw,23px);border:1px solid #9af4ff;background:linear-gradient(#6cecff,#19b8ed 44%,#0788d5 51%,#005ec2);box-shadow:0 0 12px #1ccaff88,inset 0 2px 4px #d1faff99,0 4px 8px #0006}
+#free-completed form button{width:66%;font-size:18px;border:1px solid #629dde;background:linear-gradient(#287abf,#104782 48%,#062c5e 51%,#104f92)}
+#free-completed button:focus-visible{outline:2px solid #b9f4ff;outline-offset:3px}
+@media(max-height:650px){#free-completed .victory-header{max-height:70px}#free-completed .victory-trophy{max-height:65px}#free-completed p{margin-bottom:12px}}

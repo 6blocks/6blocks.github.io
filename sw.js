@@ -1,15 +1,15 @@
-const CACHE="6blocks-v0.40.2.1";
+const CACHE="6blocks-v0.40.2.2";
 const FILES=[
   "./",
   "./index.html",
   "./manifest.json",
-  "./css/style.css?v=0.40.2.1",
-  "./css/home.css?v=0.40.2.1",
-  "./css/popup.css?v=0.40.2.1",
-  "./js/app.js?v=0.40.2.1",
-  "./js/home.js?v=0.40.2.1",
-  "./js/update.js?v=0.40.2.1",
-  "./js/game-header.js?v=0.40.2.1",
+  "./css/style.css?v=0.40.2.2",
+  "./css/home.css?v=0.40.2.2",
+  "./css/popup.css?v=0.40.2.2",
+  "./js/app.js?v=0.40.2.2",
+  "./js/home.js?v=0.40.2.2",
+  "./js/update.js?v=0.40.2.2",
+  "./js/game-header.js?v=0.40.2.2",
   "./js/renderer.js",
   "./js/levels.js",
   "./js/config.js",

@@ -33,3 +33,6 @@ Archivio v1.00: 20 schemi, cinque per modalità e difficoltà. Difficoltà provv
 
 ## v0.40.2.1
 Restyling esclusivo popup Partita libera: header ufficiale statico, icone SVG glossy, selezione luminosa, indicazione archivio/salvataggio. Sfida un amico conserva lo stile precedente. Motori, archivi e salvataggi invariati. Cache aggiornata.
+
+## v0.40.2.2
+Correzione del focus rettangolare nel popup Partita libera, con indicatore arrotondato accessibile. Dialogo Congratulazioni della sola Partita libera: header ufficiale, trofeo SVG decorativo, stile Glossy, pulsanti separati di 16 px. Nessun cambiamento alla logica di gioco o agli altri dialoghi. Cache aggiornata.
