@@ -13,3 +13,28 @@
 #selection-confirm{background:linear-gradient(#57d6ff,#0877ca);color:white;margin-bottom:10px}
 #selection-status,#share-status{font-size:.9rem}
 #share-link{color:#a7d9ff;overflow-wrap:anywhere}
+
+/* v0.40.2.1 — only the local free-play dialog. */
+#selection-panel.free-glossy{width:min(calc(100% - 24px),420px);max-width:calc(100% - 24px);max-height:calc(100dvh - 24px);padding:clamp(10px,3vw,16px);border:2px solid #65dbff;border-radius:22px;background:radial-gradient(ellipse at 50% 4%,#154f9a 0%,#082d69 34%,#031944 78%);box-shadow:0 0 0 2px #147bb3,0 0 18px #25baff88,inset 0 0 22px #2ca6f244,0 12px 32px #0009;overscroll-behavior:contain;color:#fff;scrollbar-width:thin}
+#selection-panel.free-glossy .free-popup-header{display:block;width:100%;height:auto;aspect-ratio:1504/372;object-fit:contain;border-radius:12px 12px 5px 5px;max-height:100px}
+#selection-panel.free-glossy h3{margin:0 auto 5px;padding:7px 10px;width:95%;border-radius:24px;border:1px solid #559ee7;background:linear-gradient(#318ad7,#1254a1 48%,#07346e 51%,#1458a5);box-shadow:inset 0 1px 3px #a4e7ff88,0 3px 8px #0007;font-size:clamp(19px,5.4vw,25px);text-shadow:0 2px 3px #00132c}
+#selection-panel.free-glossy .free-popup-subtitle{margin:6px 0 9px;font-size:clamp(12px,3.8vw,15px);color:#e0efff}
+#selection-panel.free-glossy fieldset{margin:8px 0;}
+#selection-panel.free-glossy legend{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%);white-space:nowrap}
+#selection-panel.free-glossy .mode-options{gap:10px}
+#selection-panel.free-glossy .mode-tile{position:relative;min-width:0;gap:3px;padding:12px 4px 9px;border-radius:16px;border:1px solid #5188c5;background:linear-gradient(145deg,#2666a7 0%,#0b2f68 38%,#031c44 62%,#124a91);box-shadow:inset 0 1px 3px #b5e3ff66,0 4px 8px #0006;font-size:clamp(16px,4.6vw,21px);text-shadow:0 2px 3px #00132c}
+#selection-panel.free-glossy .mode-tile svg{height:clamp(60px,19vw,93px);max-height:none;background:center/contain no-repeat;}
+#selection-panel.free-glossy .mode-tile svg>*{visibility:hidden}
+#selection-panel.free-glossy input[value="incastri"]+.mode-tile svg{background-image:url('../assets/blocks/incastri-glossy.svg')}
+#selection-panel.free-glossy input[value="intrecci"]+.mode-tile svg{background-image:url('../assets/blocks/intrecci-glossy.svg')}
+#selection-panel.free-glossy .mode-options input{z-index:1;top:7px;left:7px;margin:0;width:17px;height:17px;accent-color:#21d4ff}
+#selection-panel.free-glossy .mode-options input:checked+.mode-tile{border-color:#a1f6ff;box-shadow:0 0 0 1px #39dcff,0 0 12px #22cfff99,inset 0 0 13px #18baff66;background:linear-gradient(145deg,#267ecb,#104c9a 40%,#04285e 63%,#1260b4)}
+#selection-panel.free-glossy .free-mode-description{font-size:clamp(10px,3.1vw,13px);font-weight:500;line-height:1.2;color:#e3efff}
+#selection-panel.free-glossy .difficulty-option{min-height:44px;margin:7px 0;padding:7px 12px;border:1px solid #4686c4;border-radius:12px;background:linear-gradient(#2366a8,#0b3771 49%,#07295b 51%,#0e4081);box-shadow:inset 0 1px 2px #b9e8ff55;font-size:clamp(15px,4.4vw,19px);font-weight:700}
+#selection-panel.free-glossy .difficulty-option:has(input:checked){border-color:#8cf0ff;box-shadow:0 0 8px #36d2ff88,inset 0 0 11px #18baff55;background:linear-gradient(#237bc4,#0a4b9b 50%,#063b83 51%,#176bb2)}
+#selection-panel.free-glossy .difficulty-option input{width:18px;height:18px;margin:0 8px 0 0;accent-color:#20caff}
+#selection-panel.free-glossy #selection-status{font-size:clamp(12px,3.7vw,15px);color:#a7eaff;margin:10px 0;min-height:1.2em}
+#selection-panel.free-glossy #selection-confirm{width:78%;min-height:46px;margin:0 0 8px;border:1px solid #9af4ff;border-radius:25px;background:linear-gradient(#6cecff,#19b8ed 44%,#0788d5 51%,#005ec2);box-shadow:0 0 12px #1ccaff88,inset 0 2px 4px #d1faff99,0 4px 8px #0006;font-size:clamp(20px,5vw,25px);text-shadow:0 2px 3px #074483}
+#selection-panel.free-glossy form button{width:58%;min-height:44px;border-radius:23px;background:linear-gradient(#287abf,#104782 48%,#062c5e 51%,#104f92);font-size:17px}
+#selection-panel.free-glossy button:focus-visible,#selection-panel.free-glossy label:focus-within{outline:2px solid white;outline-offset:3px}
+@media(max-height:650px){#selection-panel.free-glossy .free-popup-header{max-height:74px}#selection-panel.free-glossy .mode-tile svg{height:65px}#selection-panel.free-glossy .free-popup-subtitle{margin:4px 0}#selection-panel.free-glossy fieldset{margin:5px 0}}

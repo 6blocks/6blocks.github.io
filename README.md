@@ -30,3 +30,6 @@ Nuova Home con quattro azioni, popup modalità/difficoltà e condivisione. Inizi
 
 ## v0.40.2 – Partita libera
 Archivio v1.00: 20 schemi, cinque per modalità e difficoltà. Difficoltà provvisorie. Selezione per mode e difficulty, salvataggi separati per categoria (6blocks.freeplay.v1), ripresa dal popup, Ricomincia conserva lo schema, Nuova partita estrae il successivo senza ripetizioni nel ciclo. Nessun servizio online. Il service worker include archivio e modulo; offline disponibile dopo installazione completa della cache. Test: npm test.
+
+## v0.40.2.1
+Restyling esclusivo popup Partita libera: header ufficiale statico, icone SVG glossy, selezione luminosa, indicazione archivio/salvataggio. Sfida un amico conserva lo stile precedente. Motori, archivi e salvataggi invariati. Cache aggiornata.

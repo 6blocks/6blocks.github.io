@@ -7,6 +7,9 @@ const notice=document.querySelector('#notice');home.querySelectorAll('[data-name
 // Partita libera locale; nessun servizio online.
 const selection=document.querySelector('#selection-panel');
 function openSelection(kind){
+  const local=kind==='Partita libera';
+  selection.classList.toggle('free-glossy',local);
+  selection.querySelectorAll('.free-popup-header,.free-popup-subtitle,.free-mode-description').forEach(el=>el.hidden=!local);
   document.querySelector('#selection-title').textContent=kind;
   document.querySelector('#selection-confirm').textContent=kind==='Partita libera'?'Gioca':'Sfida un amico';
   updateSelection();
@@ -19,7 +22,7 @@ function updateSelection(){
   const difficulty=selection.querySelector('[name="puzzle-difficulty"]:checked').value;
   const local=document.querySelector('#selection-title').textContent==='Partita libera';
   document.querySelector('#selection-confirm').textContent=local?(window.hasFreePlay?.(mode,difficulty)?'Continua':'Gioca'):'Sfida un amico';
-  document.querySelector('#selection-status').textContent=local?'Scegli modalità e difficoltà.':'La selezione è disponibile. L’avvio sarà disponibile in un prossimo aggiornamento.';
+  document.querySelector('#selection-status').textContent=local?(window.hasFreePlay?.(mode,difficulty)?'Partita salvata disponibile · 5 schemi':'5 schemi disponibili'):'La selezione è disponibile. L’avvio sarà disponibile in un prossimo aggiornamento.';
 }
 selection.addEventListener('change',updateSelection);
 document.querySelector('#selection-confirm').onclick=()=>{
