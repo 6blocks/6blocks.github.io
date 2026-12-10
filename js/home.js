@@ -9,7 +9,13 @@ const selection=document.querySelector('#selection-panel');
 function openSelection(kind){
   const local=kind==='Partita libera';
   selection.classList.toggle('free-glossy',local);
-  selection.querySelectorAll('.free-popup-header,.free-popup-subtitle,.free-mode-description').forEach(el=>el.hidden=!local);
+  selection.querySelector('.free-popup-header').hidden=!local;
+  selection.querySelectorAll('.free-popup-subtitle,.free-mode-description').forEach(el=>el.hidden=true);
+  const circular=selection.querySelector('input[value=circolari]');
+  if(!local&&circular.checked)selection.querySelector('input[value=incastri]').checked=true;
+  circular.disabled=!local;
+  selection.querySelector('.circular-option').hidden=!local;
+  selection.querySelector('.mode-standby').hidden=!local;
   document.querySelector('#selection-title').textContent=kind;
   document.querySelector('#selection-confirm').textContent=kind==='Partita libera'?'Gioca':'Sfida un amico';
   updateSelection();
@@ -21,14 +27,14 @@ function updateSelection(){
   const mode=selection.querySelector('[name="puzzle-mode"]:checked').value;
   const difficulty=selection.querySelector('[name="puzzle-difficulty"]:checked').value;
   const local=document.querySelector('#selection-title').textContent==='Partita libera';
-  document.querySelector('#selection-confirm').textContent=local?(window.hasFreePlay?.(mode,difficulty)?'Continua':'Gioca'):'Sfida un amico';
-  document.querySelector('#selection-status').textContent=local?(window.hasFreePlay?.(mode,difficulty)?'Partita salvata disponibile · 5 schemi':'5 schemi disponibili'):'La selezione è disponibile. L’avvio sarà disponibile in un prossimo aggiornamento.';
+  document.querySelector('#selection-confirm').textContent=local?(mode!=='circolari'&&window.hasFreePlay?.(mode,difficulty)?'Continua':'Gioca'):'Sfida un amico';
+  document.querySelector('#selection-status').textContent=local?'':'La selezione è disponibile. L’avvio sarà disponibile in un prossimo aggiornamento.';
 }
 selection.addEventListener('change',updateSelection);
 document.querySelector('#selection-confirm').onclick=()=>{
   const mode=selection.querySelector('[name="puzzle-mode"]:checked').value;
   const difficulty=selection.querySelector('[name="puzzle-difficulty"]:checked').value;
-  if(document.querySelector('#selection-title').textContent==='Partita libera'){if(!window.startFreePlay){document.querySelector('#selection-status').textContent=document.querySelector('#play').disabled?'Caricamento degli schemi…':'Archivio Partita libera non disponibile. Riprova dopo un aggiornamento.';return;}selection.close();window.startFreePlay(mode,difficulty);return;}
+  if(document.querySelector('#selection-title').textContent==='Partita libera'){if(mode==='circolari'){selection.close();location.assign('./circular.html?difficulty='+encodeURIComponent(difficulty));return;}if(!window.startFreePlay){document.querySelector('#selection-status').textContent=document.querySelector('#play').disabled?'Caricamento degli schemi…':'Archivio Partita libera non disponibile. Riprova dopo un aggiornamento.';return;}selection.close();window.startFreePlay(mode,difficulty);return;}
   document.querySelector('#selection-status').textContent=`${mode==='incastri'?'Incastri':'Intrecci'} · ${difficulty==='difficile'?'Difficile':'Esperto'} — Prossimamente.`;
 };
 const shareURL='https://6blocks.github.io/',sharePanel=document.querySelector('#share-panel'),shareStatus=document.querySelector('#share-status');

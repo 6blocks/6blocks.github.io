@@ -1,15 +1,16 @@
-const CACHE="6blocks-v0.40.2.2";
+const CACHE="6blocks-v0.62.3";
 const FILES=[
   "./",
   "./index.html",
+  "./circular.html",
   "./manifest.json",
-  "./css/style.css?v=0.40.2.2",
-  "./css/home.css?v=0.40.2.2",
-  "./css/popup.css?v=0.40.2.2",
-  "./js/app.js?v=0.40.2.2",
-  "./js/home.js?v=0.40.2.2",
-  "./js/update.js?v=0.40.2.2",
-  "./js/game-header.js?v=0.40.2.2",
+  "./css/style.css?v=0.62.3",
+  "./css/home.css?v=0.62.3",
+  "./css/popup.css?v=0.62.3",
+  "./js/app.js?v=0.62.3",
+  "./js/home.js?v=0.62.3",
+  "./js/update.js?v=0.62.3",
+  "./js/game-header.js?v=0.62.3",
   "./js/renderer.js",
   "./js/levels.js",
   "./js/config.js",
@@ -42,4 +43,4 @@ const root=new URL('./',self.location.href);
 self.addEventListener('install',event=>event.waitUntil((async()=>{const cache=await caches.open(CACHE);await cache.addAll(FILES.map(path=>new Request(new URL(path,root),{cache:'reload'})));})()));
 self.addEventListener('activate',event=>event.waitUntil((async()=>{for(const key of await caches.keys())if(key.startsWith('6blocks-')&&key!==CACHE)await caches.delete(key);await self.clients.claim();})()));
 async function videoRange(request,response){const range=request.headers.get('range');if(!range)return response;const bytes=await response.arrayBuffer(),size=bytes.byteLength;const m=/^bytes=(\d*)-(\d*)$/.exec(range);let start,end;if(m&&(m[1]||m[2])){if(!m[1]){start=Math.max(0,size-Number(m[2]));end=size-1}else{start=Number(m[1]);end=m[2]?Math.min(Number(m[2]),size-1):size-1}}if(!m||!Number.isSafeInteger(start)||!Number.isSafeInteger(end)||start>=size||start>end)return new Response(null,{status:416,headers:{'Content-Range':`bytes */${size}`}});return new Response(bytes.slice(start,end+1),{status:206,headers:{'Content-Type':'video/mp4','Content-Range':`bytes ${start}-${end}/${size}`,'Content-Length':String(end-start+1),'Accept-Ranges':'bytes'}});}
-self.addEventListener('fetch',event=>{const r=event.request,u=new URL(r.url);if(r.method!=='GET'||u.origin!==root.origin||!u.pathname.startsWith(root.pathname))return;event.respondWith((async()=>{const cache=await caches.open(CACHE);if(r.mode==='navigate'){return await cache.match(new URL('index.html',root))||fetch(r)}const hit=await cache.match(r.url);if(hit){if(u.pathname.endsWith('.mp4'))return videoRange(r,hit);return hit}return fetch(r);})());});
+self.addEventListener('fetch',event=>{const r=event.request,u=new URL(r.url);if(r.method!=='GET'||u.origin!==root.origin||!u.pathname.startsWith(root.pathname))return;event.respondWith((async()=>{const cache=await caches.open(CACHE);if(r.mode==='navigate'){const path=u.pathname;if(path===new URL('circular.html',root).pathname)return await cache.match(new URL('circular.html',root))||fetch(r);if(path===root.pathname||path===new URL('index.html',root).pathname)return await cache.match(new URL('index.html',root))||fetch(r);return fetch(r)}const hit=await cache.match(r.url);if(hit){if(u.pathname.endsWith('.mp4'))return videoRange(r,hit);return hit}return fetch(r);})());});
