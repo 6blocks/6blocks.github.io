@@ -3,3 +3,5 @@ Texture circle4.png, circle3.png, particle.png, star.png: MAGICAL X SPIRAL Effec
 Source: user supplied MAGICALxSPIRAL.zip; official CC0 sample section https://effekseer.github.io/en/contribute.html
 Adapted: resolution, color and alpha; animation implemented independently in Canvas 2D, not an export of efkproj.
 Character: cropped original 6 Blocks testimonial-man-sheet.png; provisional procedurally animated lower body.
+
+ v0.62.6.1: original 04.gif supplied by user; 16 composited frames packed into PNG atlas, played once over 2 seconds using screen blending. Original GIF authorship/license not independently verified.
