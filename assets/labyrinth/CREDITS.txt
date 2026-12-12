@@ -1,0 +1,5 @@
+6 Blocks – Labyrinth v0.62.6
+Texture circle4.png, circle3.png, particle.png, star.png: MAGICAL X SPIRAL Effects, Effekseer community / Broken Desk.
+Source: user supplied MAGICALxSPIRAL.zip; official CC0 sample section https://effekseer.github.io/en/contribute.html
+Adapted: resolution, color and alpha; animation implemented independently in Canvas 2D, not an export of efkproj.
+Character: cropped original 6 Blocks testimonial-man-sheet.png; provisional procedurally animated lower body.
