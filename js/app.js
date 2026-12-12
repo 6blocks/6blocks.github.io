@@ -24,7 +24,7 @@ const compact=ps=>ps.map(({id,x,y})=>({id,x,y}));
 function snapshot(){return active?(isRope()?{schemaId:level.schemaId,ropeState:ropeGame.snapshot()}:{schemaId:level.schemaId,pieces:compact(pieces),moves,history:history.map(compact)}):null;}
 let adventureGame=saved?.game??null;
 function persist(){let ok;if(freeKey){ok=free.save(freeKey,snapshot());}else{adventureGame=snapshot();ok=writeSession({used:manager.used,game:adventureGame});}if(!ok)msg.textContent='Salvataggio locale non disponibile.';}
-function label(){play.querySelector('span').firstChild.textContent=adventureGame?'Continua l’avventura':'Inizia l’avventura';}
+function label(){play.querySelector('span').firstChild.textContent='Inizia l’avventura';}
 function showHome(){game.hidden=true;home.hidden=false;window.setLivingHomeActive?.(true);label();}
 function showGame(){home.hidden=true;game.hidden=false;window.setLivingHomeActive?.(false);label();}
 function completeFree(){const key=freeKey;active=false;persist();showHome();const dialog=document.querySelector('#free-completed');document.querySelector('#free-new').onclick=()=>{dialog.close();startFree(key,true);};dialog.showModal();}
@@ -33,7 +33,7 @@ function restoreGame(next,data){if(!next||!data)return false;const r=next.mode==
 function startFree(key,fresh=false){freeKey=key;const data=fresh?null:free.get(key);if(!restoreGame(free.find(key,data?.schemaId),data)){setLevel(free.choose(key));active=true;if(isRope()){ropeGame.load(level);persist();}else reset();}showGame();}
 window.startFreePlay=free?(mode,difficulty)=>startFree(`${mode}:${difficulty==='difficile'?'difficult':'expert'}`):null;
 window.hasFreePlay=(mode,difficulty)=>!!free?.get(`${mode}:${difficulty==='difficile'?'difficult':'expert'}`);
-play.onclick=()=>{if(freeKey){freeKey=null;active=false;if(!restoreGame(manager.find(adventureGame?.schemaId),adventureGame))loadLevel(1);}else if(!active)loadLevel(1);showGame();};
+
 homeBtn.onclick=()=>{if(drag||(isRope()&&ropeGame.locked()))return;persist();showHome();};
 restartAll.hidden=true;success.hidden=true;
 function render(){svg.innerHTML=markup({W,H,gates,pieces,drag,previousVisual});previousVisual=clone(pieces);movesEl.textContent=moves;remaining.textContent=pieces.length;undo.disabled=!history.length||!!drag||celebrating;const complete=!pieces.length&&!drag;svg.parentElement.classList.toggle('is-complete',complete);

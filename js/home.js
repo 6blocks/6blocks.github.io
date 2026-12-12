@@ -34,7 +34,7 @@ selection.addEventListener('change',updateSelection);
 document.querySelector('#selection-confirm').onclick=()=>{
   const mode=selection.querySelector('[name="puzzle-mode"]:checked').value;
   const difficulty=selection.querySelector('[name="puzzle-difficulty"]:checked').value;
-  if(document.querySelector('#selection-title').textContent==='Partita libera'){if(mode==='circolari'){selection.close();location.assign('./circular.html?difficulty='+encodeURIComponent(difficulty));return;}if(!window.startFreePlay){document.querySelector('#selection-status').textContent=document.querySelector('#play').disabled?'Caricamento degli schemi…':'Archivio Partita libera non disponibile. Riprova dopo un aggiornamento.';return;}selection.close();window.startFreePlay(mode,difficulty);return;}
+  if(document.querySelector('#selection-title').textContent==='Partita libera'){if(mode==='circolari'){selection.close();location.assign('./circular.html?difficulty='+encodeURIComponent(difficulty));return;}if(!window.startFreePlay){document.querySelector('#selection-status').textContent=!document.querySelector('#loading').hidden?'Caricamento degli schemi…':'Archivio Partita libera non disponibile. Riprova dopo un aggiornamento.';return;}selection.close();window.startFreePlay(mode,difficulty);return;}
   document.querySelector('#selection-status').textContent=`${mode==='incastri'?'Incastri':'Intrecci'} · ${difficulty==='difficile'?'Difficile':'Esperto'} — Prossimamente.`;
 };
 const shareURL='https://6blocks.github.io/',sharePanel=document.querySelector('#share-panel'),shareStatus=document.querySelector('#share-status');
@@ -43,3 +43,6 @@ document.querySelector('#share-app').onclick=async()=>{
   shareStatus.textContent='';sharePanel.showModal();
 };
 document.querySelector('#copy-share').onclick=async()=>{try{await navigator.clipboard.writeText(shareURL);shareStatus.textContent='Link copiato.'}catch{shareStatus.textContent='Copia manualmente il link mostrato sopra.'}};
+
+// Avventura Labyrinth: pagina permanente, indipendente dagli archivi dei rompicapo.
+document.querySelector('#play').addEventListener('click',()=>location.assign('./labyrinth.html'));
