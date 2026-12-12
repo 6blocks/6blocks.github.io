@@ -45,4 +45,9 @@ document.querySelector('#share-app').onclick=async()=>{
 document.querySelector('#copy-share').onclick=async()=>{try{await navigator.clipboard.writeText(shareURL);shareStatus.textContent='Link copiato.'}catch{shareStatus.textContent='Copia manualmente il link mostrato sopra.'}};
 
 // Avventura Labyrinth: pagina permanente, indipendente dagli archivi dei rompicapo.
-document.querySelector('#play').addEventListener('click',()=>location.assign('./labyrinth.html'));
+const characterPanel=document.querySelector('#character-panel');
+let protagonist='man';
+function chooseProtagonist(value){protagonist=value==='woman'?'woman':'man';characterPanel.querySelectorAll('[data-character]').forEach(b=>b.setAttribute('aria-pressed',String(b.dataset.character===protagonist)));}
+document.querySelector('#play').addEventListener('click',()=>{let value='man';try{value=localStorage.getItem('lab-character')}catch{}chooseProtagonist(value);characterPanel.showModal();});
+characterPanel.querySelectorAll('[data-character]').forEach(b=>b.addEventListener('click',()=>chooseProtagonist(b.dataset.character)));
+document.querySelector('#character-confirm').onclick=()=>{try{localStorage.setItem('lab-character',protagonist)}catch{}characterPanel.close();location.assign('./labyrinth.html?character='+encodeURIComponent(protagonist));};
