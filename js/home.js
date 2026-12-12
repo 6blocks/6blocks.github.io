@@ -48,6 +48,8 @@ document.querySelector('#copy-share').onclick=async()=>{try{await navigator.clip
 const characterPanel=document.querySelector('#character-panel');
 let protagonist='man';
 function chooseProtagonist(value){protagonist=value==='woman'?'woman':'man';characterPanel.querySelectorAll('[data-character]').forEach(b=>b.setAttribute('aria-pressed',String(b.dataset.character===protagonist)));}
-document.querySelector('#play').addEventListener('click',()=>{let value='man';try{value=localStorage.getItem('lab-character')}catch{}chooseProtagonist(value);characterPanel.showModal();});
+document.querySelector('#play').addEventListener('click',()=>{let value='man';try{value=localStorage.getItem('lab-character')}catch{}chooseProtagonist(value);document.querySelector("#adventure-resume").hidden=!hasAdventure();document.querySelector("#character-confirm").textContent=hasAdventure()?"Nuova avventura":"Gioca";characterPanel.showModal();});
 characterPanel.querySelectorAll('[data-character]').forEach(b=>b.addEventListener('click',()=>chooseProtagonist(b.dataset.character)));
-document.querySelector('#character-confirm').onclick=()=>{try{localStorage.setItem('lab-character',protagonist)}catch{}characterPanel.close();location.assign('./labyrinth.html?character='+encodeURIComponent(protagonist));};
+function hasAdventure(){try{const x=JSON.parse(localStorage.getItem('lab-adventure-v1'));return x?.version===1&&['man','woman'].includes(x.character)&&!!x.state}catch{return false}}
+document.querySelector('#adventure-resume').onclick=()=>{characterPanel.close();location.assign('./labyrinth.html?resume=1')};
+document.querySelector('#character-confirm').onclick=()=>{if(hasAdventure()&&!confirm('Iniziare una nuova avventura? Il salvataggio precedente verrà sostituito.'))return;try{localStorage.setItem('lab-character',protagonist)}catch{}characterPanel.close();location.assign('./labyrinth.html?new=1&character='+encodeURIComponent(protagonist));};
