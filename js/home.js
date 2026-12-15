@@ -53,3 +53,15 @@ characterPanel.querySelectorAll('[data-character]').forEach(b=>b.addEventListene
 function hasAdventure(){try{const x=JSON.parse(localStorage.getItem('lab-adventure-v1'));return x?.version===1&&['man','woman'].includes(x.character)&&!!x.state}catch{return false}}
 document.querySelector('#adventure-resume').onclick=()=>{characterPanel.close();location.assign('./labyrinth.html?resume=1')};
 document.querySelector('#character-confirm').onclick=()=>{if(hasAdventure()&&!confirm('Iniziare una nuova avventura? Il salvataggio precedente verrà sostituito.'))return;try{localStorage.setItem('lab-character',protagonist)}catch{}characterPanel.close();location.assign('./labyrinth.html?new=1&character='+encodeURIComponent(protagonist));};
+
+// Configurazione Labyrinth, condivisa con il gioco.
+const labModeSetting=document.getElementById('lab-setting-mode'),labSideSetting=document.getElementById('lab-setting-side'),labMonitorSetting=document.getElementById('lab-setting-monitor');
+function labSetting(key,fallback){try{return localStorage.getItem(key)||fallback}catch{return fallback}}
+labModeSetting.value=['AUTO','LIGHT','STANDARD','PREMIUM'].includes(labSetting('lab-mode','AUTO'))?labSetting('lab-mode','AUTO'):'AUTO';
+labSideSetting.value=labSetting('lab-side','SX')==='DX'?'DX':'SX';labMonitorSetting.checked=labSetting('lab-monitor','off')==='on';
+for(const [el,key] of [[labModeSetting,'lab-mode'],[labSideSetting,'lab-side'],[labMonitorSetting,'lab-monitor']])el.addEventListener('change',()=>{try{localStorage.setItem(key,el.type==='checkbox'?(el.checked?'on':'off'):el.value)}catch{}});
+
+const labExport=document.getElementById('lab-export-diagnostics');
+function refreshLabDiagnostics(){labExport.disabled=!labSetting('lab-last-diagnostics','');}
+refreshLabDiagnostics();document.getElementById('settings').addEventListener('click',refreshLabDiagnostics);
+labExport.addEventListener('click',()=>{const data=labSetting('lab-last-diagnostics','');if(!data)return;const url=URL.createObjectURL(new Blob([data],{type:'application/json'}));const a=document.createElement('a');a.href=url;a.download='Labyrinth-diagnostics.json';a.click();setTimeout(()=>URL.revokeObjectURL(url),1000);});
