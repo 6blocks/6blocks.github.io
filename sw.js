@@ -1,11 +1,11 @@
-const CACHE="6blocks-v0.63.5";
+const CACHE="6blocks-v0.63.5.1";
 const FILES=[
   "./",
   "./index.html",
   "./circular.html",
   "./labyrinth.html",
   "./js/labyrinth-engine.js?v=0.63.4",
-  "./js/labyrinth-ui.js?v=0.63.5",
+  "./js/labyrinth-ui.js?v=0.63.5.1",
   "./js/labyrinth-puzzle.js?v=0.63.4",
   "./assets/labyrinth/magic-intro-04.png",
   "./assets/labyrinth/key-open-03.png",
