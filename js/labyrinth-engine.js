@@ -78,7 +78,7 @@ Engine.prototype.collect=function(){let found=collect634.call(this);for(const d 
 Engine.prototype.attack=function(enemies,urns=[]){if(this.attackCooldown>0)return false;const urn=urns.filter(o=>!this.openedUrns.has(o.id)&&this.near(o,49)&&Math.cos(Math.atan2(o.y-this.y,o.x-this.x)-this.angle)>.15).sort((a,b)=>Math.hypot(a.x-this.x,a.y-this.y)-Math.hypot(b.x-this.x,b.y-this.y))[0];const reach=this.weapon==='electric'?68:this.weapon==='hammer'?49:28;const enemy=enemies.some(o=>!this.deadSpiders.has(o.id)&&this.near(o,reach)&&Math.cos(Math.atan2(o.y-this.y,o.x-this.x)-this.angle)>.15);if(urn&&!enemy){this.attackCooldown=.36;return this.openUrn(urn);}return attack634.call(this,enemies);};
 Engine.prototype.openHatch=function(o){if(!o||!this.visible(o.x,o.y)||!hatch634.call(this,o))return false;const wall=o.wall;if(o.id.startsWith('hatch-cache-')||hash(this.lootSeed,o.id)%4!==0)(this.floorLoot??=[]).push({id:'battery-secret-'+o.id,type:'battery',x:wall.x+wall.w/2,y:wall.y+wall.h/2});return true;};
 
-// v0.64: additional guaranteed-reachable trials, distinct encounters and weapon mastery.
+// v0.64.1: additional guaranteed-reachable trials, distinct encounters and weapon mastery.
 // Generator v1 stays byte-for-byte deterministic for existing saves.
 function expandCampaign(world){
  const seed=world.seed, occupied=new Set();
@@ -169,6 +169,37 @@ Engine.prototype.attack=function(enemies,urns=[]){
  if(killed&&w!=='hand'){this.weaponXP[w]=Math.min(10000,(this.weaponXP[w]??0)+1);if(this.weaponLevel(w)>level)this.events.push({type:'weapon-upgrade',weapon:w,level:this.weaponLevel(w)});}
  return true;
 };
+
+
+// v0.64.1: local scoring and unique checkpoint progress. The saved checkpoint
+// contains the full score and set of visited checkpoints, so a respawn rolls
+// back both gameplay and score to exactly the same moment.
+const scoreInit=Engine.prototype.initHealth,scoreSnapshot=Engine.prototype.snapshot,scoreRestore=Engine.prototype.restore,
+ scoreAttack=Engine.prototype.attack,scoreContact=Engine.prototype.contactSpider,
+ scoreCheckpoint=Engine.prototype.activateCheckpoint,scoreHatch=Engine.prototype.openHatch,
+ scorePuzzle=Engine.prototype.solvePuzzle,scoreTrial=Engine.prototype.solveTrial,scoreFinish=Engine.prototype.finish;
+const SCORE={spider:[10,25,50,100],rat:[20,40,80,150],bat:[30,60,120,200],beetle:[40,80,160,300]};
+const CHECKPOINT_IDS=['cp-0','cp-5','cp-10','cp-15','cp-20','cp-25'];
+Engine.prototype.initHealth=function(){scoreInit.call(this);this.score=0;this.visitedCheckpoints=new Set();};
+Engine.prototype.snapshot=function(){return {...scoreSnapshot.call(this),score:this.score,visitedCheckpoints:[...this.visitedCheckpoints]};};
+function checkpointHistory(s){return s.visitedCheckpoints??(CHECKPOINT_IDS.includes(s.checkpointId)?[s.checkpointId]:[]);}
+function validScore(s){if(!s)return false;const ids=checkpointHistory(s),score=s.score??0;return Number.isSafeInteger(score)&&score>=0&&Array.isArray(ids)&&ids.every(id=>CHECKPOINT_IDS.includes(id))&&new Set(ids).size===ids.length&&(!CHECKPOINT_IDS.includes(s.checkpointId)||ids.includes(s.checkpointId));}
+Engine.prototype.restore=function(s){if(!validScore(s)||s.checkpoint&&!validScore(s.checkpoint))return false;if(!scoreRestore.call(this,s))return false;this.score=s.score??0;this.visitedCheckpoints=new Set(checkpointHistory(s));return true;};
+Engine.prototype.checkpointProgress=function(){const ids=this.world.checkpoints.map(c=>c.id);return {count:ids.filter(id=>this.visitedCheckpoints.has(id)).length,total:ids.length,active:this.checkpointId?ids.indexOf(this.checkpointId)+1:0};};
+Engine.prototype.award=function(points,item){if(!Number.isSafeInteger(points)||points<=0)return;this.score=Math.min(Number.MAX_SAFE_INTEGER,this.score+points);this.events.push({type:'score',points,item:item&&{x:item.x,y:item.y}});};
+Engine.prototype.creaturePoints=function(o){return (SCORE[o.k]??SCORE.spider)[this.creatureStats(o).tier]??0;};
+Engine.prototype.attack=function(enemies,urns=[]){const before=this.events.length,result=scoreAttack.call(this,enemies,urns);for(const ev of this.events.slice(before))if((ev.type==='impact'||ev.type==='electric-hit')&&ev.killed)this.award(this.creaturePoints(ev.item),ev.item);return result;};
+Engine.prototype.contactSpider=function(o,moving){const before=this.deadSpiders.has(o.id),start=this.events.length,result=scoreContact.call(this,o,moving);if(result&&!before&&this.deadSpiders.has(o.id)&&this.events.slice(start).some(ev=>ev.type==='crush'&&ev.item?.id===o.id))this.award(this.creaturePoints(o),o);return result;};
+Engine.prototype.activateCheckpoint=function(o){
+ const item=this.world.checkpoints.find(c=>c.id===o?.id);if(!item||!this.near(item)||this.checkpointId===item.id)return false;
+ const first=!this.visitedCheckpoints.has(item.id);if(first){this.visitedCheckpoints.add(item.id);this.award(100,item);}
+ // Award before the original function captures the checkpoint snapshot.
+ return scoreCheckpoint.call(this,item);
+};
+Engine.prototype.openHatch=function(o){if(!scoreHatch.call(this,o))return false;this.award(150,o);return true;};
+Engine.prototype.solvePuzzle=function(){if(!scorePuzzle.call(this))return false;this.award(250,this.world.puzzle);return true;};
+Engine.prototype.solveTrial=function(id){if(!scoreTrial.call(this,id))return false;this.award(250,this.world.trials.find(t=>t.id===id));return true;};
+Engine.prototype.finish=function(){if(!scoreFinish.call(this))return false;this.award(1000,this.world.exit);return true;};
 
 legacyWorld.checkpoints=checkpointList;const api={generateWorld,checkpointList,Engine,sector,sectorAt,W,H,T,R,COUNT,worldH,worldW,names,TORCH,ITEMS,DOOR,PUZZLE,PUZZLE_GATE,CAPACITY};if(typeof module!=='undefined')module.exports=api;else root.Lab=api;
 })(globalThis);

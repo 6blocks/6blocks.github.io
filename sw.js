@@ -1,12 +1,12 @@
-const CACHE="6blocks-v0.64";
+const CACHE="6blocks-v0.64.1";
 const FILES=[
   "./",
   "./index.html",
   "./circular.html",
   "./labyrinth.html",
-  "./js/labyrinth-engine.js?v=0.64",
-  "./js/labyrinth-ui.js?v=0.64",
-  "./js/labyrinth-puzzle.js?v=0.64",
+  "./js/labyrinth-engine.js?v=0.64.1",
+  "./js/labyrinth-ui.js?v=0.64.1",
+  "./js/labyrinth-puzzle.js?v=0.64.1",
   "./assets/labyrinth/magic-intro-04.png",
   "./assets/labyrinth/key-open-03.png",
   "./assets/labyrinth/electric-impact.png",
@@ -35,7 +35,7 @@ const FILES=[
   "./css/home.css?v=0.62.4",
   "./css/popup.css?v=0.62.8.1",
   "./js/app.js?v=0.62.4",
-  "./js/home.js?v=0.64",
+  "./js/home.js?v=0.64.1",
   "./js/update.js?v=0.62.4",
   "./js/update.js?v=0.62.5",
   "./js/game-header.js?v=0.62.4",
