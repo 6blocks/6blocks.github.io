@@ -78,7 +78,7 @@ Engine.prototype.collect=function(){let found=collect634.call(this);for(const d 
 Engine.prototype.attack=function(enemies,urns=[]){if(this.attackCooldown>0)return false;const urn=urns.filter(o=>!this.openedUrns.has(o.id)&&this.near(o,49)&&Math.cos(Math.atan2(o.y-this.y,o.x-this.x)-this.angle)>.15).sort((a,b)=>Math.hypot(a.x-this.x,a.y-this.y)-Math.hypot(b.x-this.x,b.y-this.y))[0];const reach=this.weapon==='electric'?68:this.weapon==='hammer'?49:28;const enemy=enemies.some(o=>!this.deadSpiders.has(o.id)&&this.near(o,reach)&&Math.cos(Math.atan2(o.y-this.y,o.x-this.x)-this.angle)>.15);if(urn&&!enemy){this.attackCooldown=.36;return this.openUrn(urn);}return attack634.call(this,enemies);};
 Engine.prototype.openHatch=function(o){if(!o||!this.visible(o.x,o.y)||!hatch634.call(this,o))return false;const wall=o.wall;if(o.id.startsWith('hatch-cache-')||hash(this.lootSeed,o.id)%4!==0)(this.floorLoot??=[]).push({id:'battery-secret-'+o.id,type:'battery',x:wall.x+wall.w/2,y:wall.y+wall.h/2});return true;};
 
-// v0.64.1: additional guaranteed-reachable trials, distinct encounters and weapon mastery.
+// v0.64.2: additional guaranteed-reachable trials, distinct encounters and weapon mastery.
 // Generator v1 stays byte-for-byte deterministic for existing saves.
 function expandCampaign(world){
  const seed=world.seed, occupied=new Set();
@@ -171,7 +171,7 @@ Engine.prototype.attack=function(enemies,urns=[]){
 };
 
 
-// v0.64.1: local scoring and unique checkpoint progress. The saved checkpoint
+// v0.64.2: local scoring and unique checkpoint progress. The saved checkpoint
 // contains the full score and set of visited checkpoints, so a respawn rolls
 // back both gameplay and score to exactly the same moment.
 const scoreInit=Engine.prototype.initHealth,scoreSnapshot=Engine.prototype.snapshot,scoreRestore=Engine.prototype.restore,
